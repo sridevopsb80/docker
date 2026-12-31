@@ -1,5 +1,5 @@
 # create 
-resource "aws_instance" "docker_demo" {
+resource "aws_instance" "docker" {
     ami = data.aws_ami.docker.id
     instance_type = "t3.micro"
     vpc_security_group_ids = [aws_security_group.allow_docker.id] # list
@@ -27,7 +27,7 @@ resource "aws_instance" "docker_demo" {
 
 # It creates in default VPC
 resource "aws_security_group" "allow_docker" {
-  name        = "allow_terraform"
+  name        = "allow_docker"
   description = "Allow TLS inbound traffic and all outbound traffic"
 
   ingress {
