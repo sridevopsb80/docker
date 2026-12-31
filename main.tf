@@ -6,10 +6,10 @@ resource "aws_instance" "docker" {
     # labels, metadata, info, etc
     user_data = templatefile("${path.module}/docker.sh.tftpl", {
         partition_number = 4
-        extend_size = 30
+        extend_size = 10
     })
     root_block_device {
-        volume_size           = 50      # Size of the volume in GiB
+        volume_size           = 30      # Size of the volume in GiB
         volume_type           = "gp3"   # General Purpose SSD (gp3 is recommended)
         tags = {
             Name = "docker"
