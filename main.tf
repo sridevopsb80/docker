@@ -1,4 +1,5 @@
-resource "aws_instance" "terraform_demo" {
+# create 
+resource "aws_instance" "docker_demo" {
     ami = data.aws_ami.docker.id
     instance_type = "t3.micro"
     vpc_security_group_ids = [aws_security_group.allow_docker.id] # list
